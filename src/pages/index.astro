@@ -1,0 +1,276 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Design System | Meridian Women's Defense Academy</title>
+	</head>
+	<body class="bg-neutral-light min-h-screen text-primary pb-24">
+		<!-- Header -->
+		<header class="bg-primary text-white py-12 px-8 mb-12 shadow-md">
+			<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+				<div>
+					<span class="text-accent font-heading font-semibold tracking-wider text-sm uppercase">Meridian Women's Defense Academy</span>
+					<h1 class="text-white text-4xl md:text-5xl mt-1">Design System Spec</h1>
+				</div>
+				<a href="#components" class="btn-primary">Jump to Components</a>
+			</div>
+		</header>
+
+		<main class="max-w-6xl mx-auto px-6">
+			<!-- Section 1: Colors -->
+			<section class="mb-16 card-custom">
+				<h2 class="text-3xl mb-2 font-semibold">3.1 Color Palette</h2>
+				<p class="text-neutral-dark mb-6">These core colors convey authority, security, and professionalism while maintaining an approachable, feminine, and premium feel.</p>
+				
+				<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+					<!-- Primary -->
+					<div class="flex flex-col">
+						<div class="h-24 w-full rounded-md shadow-sm border border-slate-200 mb-2 bg-[#1E293B]"></div>
+						<span class="font-heading font-semibold text-sm">Primary</span>
+						<code class="text-xs text-neutral-dark">#1E293B</code>
+						<span class="text-xs text-slate-400 mt-1">Slate 800</span>
+					</div>
+					<!-- Secondary -->
+					<div class="flex flex-col">
+						<div class="h-24 w-full rounded-md shadow-sm border border-slate-200 mb-2 bg-[#78866B]"></div>
+						<span class="font-heading font-semibold text-sm">Secondary</span>
+						<code class="text-xs text-neutral-dark">#78866B</code>
+						<span class="text-xs text-slate-400 mt-1">Soft Sage / Olive</span>
+					</div>
+					<!-- Accent -->
+					<div class="flex flex-col">
+						<div class="h-24 w-full rounded-md shadow-sm border border-slate-200 mb-2 bg-[#C87971]"></div>
+						<span class="font-heading font-semibold text-sm">Accent</span>
+						<code class="text-xs text-neutral-dark">#C87971</code>
+						<span class="text-xs text-slate-400 mt-1">Warm Terracotta</span>
+					</div>
+					<!-- Neutral Light -->
+					<div class="flex flex-col">
+						<div class="h-24 w-full rounded-md shadow-sm border border-slate-200 mb-2 bg-[#F8FAFC]"></div>
+						<span class="font-heading font-semibold text-sm">Neutral Light</span>
+						<code class="text-xs text-neutral-dark">#F8FAFC</code>
+						<span class="text-xs text-slate-400 mt-1">Slate 50 / Cream</span>
+					</div>
+					<!-- Neutral Dark -->
+					<div class="flex flex-col">
+						<div class="h-24 w-full rounded-md shadow-sm border border-slate-200 mb-2 bg-[#334155]"></div>
+						<span class="font-heading font-semibold text-sm">Neutral Dark</span>
+						<code class="text-xs text-neutral-dark">#334155</code>
+						<span class="text-xs text-slate-400 mt-1">Slate 700</span>
+					</div>
+					<!-- Success -->
+					<div class="flex flex-col">
+						<div class="h-24 w-full rounded-md shadow-sm border border-slate-200 mb-2 bg-[#10B981]"></div>
+						<span class="font-heading font-semibold text-sm">Success</span>
+						<code class="text-xs text-neutral-dark">#10B981</code>
+						<span class="text-xs text-slate-400 mt-1">Emerald 500</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 2: Typography -->
+			<section class="mb-16 card-custom">
+				<h2 class="text-3xl mb-2 font-semibold">3.2 Typography</h2>
+				<p class="text-neutral-dark mb-8">We utilize Google Fonts: <strong>Outfit</strong> for headers to give a friendly, approachable geometric curve, and <strong>Inter</strong> for paragraphs to guarantee modern readability.</p>
+				
+				<div class="space-y-8 divide-y divide-slate-100">
+					<!-- Heading 1 -->
+					<div class="pt-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+						<div>
+							<span class="font-heading font-semibold text-sm text-slate-400">Heading 1 (Outfit 700)</span>
+							<p class="text-xs text-slate-400 font-mono">3.5rem (56px) / Line Height 1.1</p>
+						</div>
+						<div class="md:col-span-3">
+							<h1>Empowering Women with Skill and Confidence.</h1>
+						</div>
+					</div>
+
+					<!-- Heading 2 -->
+					<div class="pt-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+						<div>
+							<span class="font-heading font-semibold text-sm text-slate-400">Heading 2 (Outfit 600)</span>
+							<p class="text-xs text-slate-400 font-mono">2.5rem (40px) / Line Height 1.2</p>
+						</div>
+						<div class="md:col-span-3">
+							<h2>Idaho Enhanced Concealed Carry</h2>
+						</div>
+					</div>
+
+					<!-- Heading 3 -->
+					<div class="pt-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+						<div>
+							<span class="font-heading font-semibold text-sm text-slate-400">Heading 3 (Outfit 500)</span>
+							<p class="text-xs text-slate-400 font-mono">1.75rem (28px) / Line Height 1.3</p>
+						</div>
+						<div class="md:col-span-3">
+							<h3>Zero-Judgment Range Sessions</h3>
+						</div>
+					</div>
+
+					<!-- Paragraph Base -->
+					<div class="pt-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+						<div>
+							<span class="font-heading font-semibold text-sm text-slate-400">Paragraph (Inter 400)</span>
+							<p class="text-xs text-slate-400 font-mono">1.125rem (18px) / Line Height 1.6</p>
+						</div>
+						<div class="md:col-span-3">
+							<p>We are just three days away from training together! It is completely natural to feel a mix of excitement and nerves right now—especially if you have never handled a firearm before. Our classroom and range environment is strictly built to be zero-judgment, zero-pressure, and 100% supportive.</p>
+						</div>
+					</div>
+
+					<!-- Small -->
+					<div class="pt-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+						<div>
+							<span class="font-heading font-semibold text-sm text-slate-400">Small Text (Inter 400)</span>
+							<p class="text-xs text-slate-400 font-mono">0.875rem (14px)</p>
+						</div>
+						<div class="md:col-span-3">
+							<small>Before you arrive, we need you to sign our digital liability and safety waiver. This saves us massive time on class day and lets us get straight to the empowering material.</small>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 3: Spacing -->
+			<section class="mb-16 card-custom">
+				<h2 class="text-3xl mb-2 font-semibold">3.3 Spacing Scale</h2>
+				<p class="text-neutral-dark mb-6">Our spacing system is built on a strict <strong>8px grid system</strong> to maintain consistent vertical rhythm and page flow.</p>
+				
+				<div class="space-y-4">
+					<div class="flex items-center gap-4">
+						<div class="w-16 text-right font-mono text-xs text-slate-400">8px (p-2)</div>
+						<div class="h-4 bg-[#78866B]/20 rounded" style="width: 8px;"></div>
+					</div>
+					<div class="flex items-center gap-4">
+						<div class="w-16 text-right font-mono text-xs text-slate-400">16px (p-4)</div>
+						<div class="h-4 bg-[#78866B]/30 rounded" style="width: 16px;"></div>
+					</div>
+					<div class="flex items-center gap-4">
+						<div class="w-16 text-right font-mono text-xs text-slate-400">24px (p-6)</div>
+						<div class="h-4 bg-[#78866B]/40 rounded" style="width: 24px;"></div>
+					</div>
+					<div class="flex items-center gap-4">
+						<div class="w-16 text-right font-mono text-xs text-slate-400">32px (p-8)</div>
+						<div class="h-4 bg-[#78866B]/50 rounded" style="width: 32px;"></div>
+					</div>
+					<div class="flex items-center gap-4">
+						<div class="w-16 text-right font-mono text-xs text-slate-400">48px (p-12)</div>
+						<div class="h-4 bg-[#78866B]/75 rounded" style="width: 48px;"></div>
+					</div>
+					<div class="flex items-center gap-4">
+						<div class="w-16 text-right font-mono text-xs text-slate-400">96px (py-24)</div>
+						<div class="h-4 bg-[#78866B] rounded" style="width: 96px;"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 4: Components -->
+			<section id="components" class="mb-16 scroll-mt-6">
+				<h2 class="text-3xl mb-6 font-heading font-semibold px-2">3.4 Component Library</h2>
+				
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+					<!-- Buttons Showcase -->
+					<div class="card-custom">
+						<h3 class="text-2xl mb-4 font-semibold">Buttons</h3>
+						<p class="text-sm text-neutral-dark mb-6">Interactive button styles with hover transformations, active states, and transitions.</p>
+						
+						<div class="flex flex-wrap gap-4 items-center">
+							<div class="flex flex-col gap-2">
+								<span class="text-xs text-slate-400 font-mono">btn-primary</span>
+								<button class="btn-primary">Reserve Your Spot</button>
+							</div>
+							
+							<div class="flex flex-col gap-2">
+								<span class="text-xs text-slate-400 font-mono">btn-secondary</span>
+								<button class="btn-secondary">Learn More</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Cards Showcase -->
+					<div class="card-custom">
+						<h3 class="text-2xl mb-4 font-semibold">Cards</h3>
+						<p class="text-sm text-neutral-dark mb-6">Cards use 1px slate-200 borders, an 8px radius, and smooth hover drop shadows.</p>
+						
+						<div class="card-custom p-6 bg-white max-w-sm">
+							<span class="text-xs text-accent uppercase font-semibold tracking-wider font-heading">Flagship Course</span>
+							<h4 class="text-xl font-heading font-semibold text-primary mt-1 mb-2">Concealed Carry for Women</h4>
+							<p class="text-sm text-neutral-dark mb-4">A comprehensive 4-hour Idaho Enhanced CCW certification course designed exclusively for women.</p>
+							<div class="flex justify-between items-center mt-4">
+								<span class="font-heading font-semibold text-primary">$125.00</span>
+								<button class="btn-primary py-2 px-4 text-sm">Book Class</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Forms Showcase -->
+					<div class="card-custom md:col-span-2">
+						<h3 class="text-2xl mb-4 font-semibold">Forms</h3>
+						<p class="text-sm text-neutral-dark mb-6">Inputs are built with 48px touch targets, a clear Terracotta ring on focus, and helper validation states.</p>
+						
+						<div class="max-w-xl space-y-6">
+							<div>
+								<label class="form-label-custom" for="student-name">Student First Name</label>
+								<input class="form-input-custom" type="text" id="student-name" placeholder="e.g., Sarah" />
+							</div>
+
+							<div>
+								<label class="form-label-custom" for="student-email">Email Address</label>
+								<input class="form-input-custom border-red-400 focus:border-red-400 focus:ring-red-200" type="email" id="student-email" value="invalid-email" />
+								<span class="form-error-custom">Please enter a valid email address so we can send range logistics.</span>
+							</div>
+
+							<div>
+								<label class="form-label-custom" for="class-select">Select Training Date</label>
+								<select class="form-input-custom" id="class-select">
+									<option>Saturday, June 27, 2026 (9:00 AM)</option>
+									<option>Sunday, June 28, 2026 (1:00 PM)</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 5: Reference Sites / Takeaways -->
+			<section class="card-custom">
+				<h2 class="text-3xl mb-2 font-semibold">3.6 Reference Sites & Mood Takeaways</h2>
+				<p class="text-neutral-dark mb-6">We audited competing local and national women-only firearm academies. Here are our UI/UX takeaways:</p>
+				
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<div class="p-5 border border-slate-100 rounded-lg">
+						<h4 class="font-heading font-semibold text-[#1E293B] mb-2">womentacticaldefense.com</h4>
+						<p class="text-sm text-neutral-dark leading-relaxed"><strong>Takeaway:</strong> Focus on mental readiness and clearing anxiety is excellent, but the user interface needs modernization. We will use generous spacing and modern typography to achieve this.</p>
+					</div>
+
+					<div class="p-5 border border-slate-100 rounded-lg">
+						<h4 class="font-heading font-semibold text-[#1E293B] mb-2">concealedcoalition.com</h4>
+						<p class="text-sm text-neutral-dark leading-relaxed"><strong>Takeaway:</strong> Excellent local SEO map targeting for Meridian/Boise scheels ladies classes. We will optimize text-based copy specifically targeting Meridian and Boise areas.</p>
+					</div>
+
+					<div class="p-5 border border-slate-100 rounded-lg">
+						<h4 class="font-heading font-semibold text-[#1E293B] mb-2">tntgunrange.com</h4>
+						<p class="text-sm text-neutral-dark leading-relaxed"><strong>Takeaway:</strong> Clear "what to bring" listing, but highly cluttered. We will clean this up by designing responsive tabs/accordions with clean Lucide icons.</p>
+					</div>
+
+					<div class="p-5 border border-slate-100 rounded-lg">
+						<h4 class="font-heading font-semibold text-[#1E293B] mb-2">trainasdi.com</h4>
+						<p class="text-sm text-neutral-dark leading-relaxed"><strong>Takeaway:</strong> Fantastic breakdown of the legal use-of-force details. Our class pages must clearly outline the exact reciprocity value of the Enhanced permit.</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer -->
+		<footer class="max-w-6xl mx-auto px-6 mt-16 pt-8 border-t border-slate-200 text-center text-xs text-slate-400">
+			&copy; 2026 Meridian Women's Defense Academy. All Rights Reserved. Built with Astro & Tailwind CSS v4.
+		</footer>
+	</body>
+</html>

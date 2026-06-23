@@ -1,17 +1,10 @@
 ---
 import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Design System | Meridian Women's Defense Academy</title>
-	</head>
-	<body class="bg-neutral-light min-h-screen text-primary pb-24">
+<BaseLayout title="Design System | Meridian Women's Defense Academy">
+
 		<!-- Header -->
 		<header class="bg-primary text-white py-12 px-8 mb-12 shadow-md">
 			<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -272,5 +265,5 @@ import '../styles/global.css';
 		<footer class="max-w-6xl mx-auto px-6 mt-16 pt-8 border-t border-slate-200 text-center text-xs text-slate-400">
 			&copy; 2026 Meridian Women's Defense Academy. All Rights Reserved. Built with Astro & Tailwind CSS v4.
 		</footer>
-	</body>
-</html>
+	
+</BaseLayout>

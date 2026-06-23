@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Thank You | Meridian Women's Defense Academy</title>
+		<meta name="description" content="Your safety guide is on the way. Check your inbox for the download link." />
+	</head>
+	<body class="bg-neutral-light min-h-screen text-primary flex flex-col justify-between font-body antialiased">
+		
+		<!-- Elegant minimal header (distraction-free) -->
+		<header class="py-6 px-6 max-w-6xl mx-auto w-full flex justify-between items-center">
+			<div class="flex items-center gap-2">
+				<svg class="w-8 h-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+					<circle cx="12" cy="11" r="3"/>
+					<path d="M12 2v6"/>
+				</svg>
+				<span class="font-heading font-bold text-lg tracking-wider uppercase text-primary">Meridian <span class="text-accent">Women's</span> Defense</span>
+			</div>
+		</header>
+
+		<!-- Main content: Success layout -->
+		<main class="max-w-2xl mx-auto w-full px-6 py-12 md:py-20 flex-grow flex items-center justify-center">
+			<div class="bg-white border border-slate-200 p-8 md:p-12 rounded-2xl shadow-xl text-center space-y-8 w-full">
+				
+				<!-- Success Checkmark Animation/Static -->
+				<div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-success/10 border border-success/20 text-success">
+					<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+					</svg>
+				</div>
+
+				<div class="space-y-3">
+					<h1 class="text-3xl md:text-4xl font-heading font-bold text-primary">Your Guide is on the Way!</h1>
+					<p class="text-base md:text-lg text-neutral-dark">
+						We have sent <strong class="text-primary font-medium">"5 Things Every Woman Should Know Before Her First Range Visit"</strong> straight to your email.
+					</p>
+				</div>
+
+				<!-- Inbox action steps -->
+				<div class="bg-slate-50 border border-slate-100 rounded-xl p-6 text-left space-y-4">
+					<h3 class="text-sm font-heading font-bold uppercase tracking-wider text-secondary flex items-center gap-1.5">
+						<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+						</svg>
+						Next Steps for Delivery:
+					</h3>
+					<ul class="space-y-3.5 text-sm text-neutral-dark">
+						<li class="flex gap-2.5">
+							<span class="font-bold text-accent">1.</span>
+							<p><strong>Check your inbox in 1-2 minutes.</strong> If you don't see it, check your spam or promotion folders.</p>
+						</li>
+						<li class="flex gap-2.5">
+							<span class="font-bold text-accent">2.</span>
+							<p><strong>Drag to Primary Tab.</strong> If you use Gmail, drag our email into your primary inbox folder to ensure delivery.</p>
+						</li>
+						<li class="flex gap-2.5">
+							<span class="font-bold text-accent">3.</span>
+							<p><strong>Add us as a contact.</strong> Adding our email address ensures you receive pre-class safety notifications.</p>
+						</li>
+					</ul>
+				</div>
+
+				<!-- Button back to home page -->
+				<div class="pt-4">
+					<a href="/" class="btn-primary w-full sm:w-auto px-8">
+						Back to Homepage
+					</a>
+				</div>
+
+			</div>
+		</main>
+
+		<!-- Footer -->
+		<footer class="bg-primary text-white py-8 px-6 text-center text-xs text-slate-400">
+			&copy; 2026 Meridian Women's Defense Academy. All Rights Reserved.
+		</footer>
+
+	</body>
+</html>

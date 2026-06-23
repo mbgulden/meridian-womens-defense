@@ -4,6 +4,7 @@
  */
 
 import { generateEmails, triggerESP } from '../src/lib/emailService.js';
+import { EmailService } from '../src/lib/email_service.js';
 
 let failedTestsCount = 0;
 
@@ -112,6 +113,75 @@ async function runTests() {
   });
   assert(mockBrevoTrigger.success === true, 'Mock Brevo trigger returns success.');
   assert(mockBrevoTrigger.mode === 'mock', 'Mock Brevo trigger runs in mock mode.');
+
+  // Test Case 3: Workflow B Trigger Simulation (Pre-Class Safety Brief)
+  console.log('\n--- Testing Workflow B (Pre-Class Safety Brief) ---');
+  
+  const testService = new EmailService({ EMAIL_PROVIDER: 'mock' });
+  
+  // Register two students: one 3 days away, one 5 days away
+  const today = new Date('2026-06-20T09:00:00Z');
+  
+  await testService.registerStudent(
+    { email: 'active.student@example.com', first_name: 'Jane' },
+    { date: 'June 23, 2026' } // 3 days from June 20
+  );
+  
+  await testService.registerStudent(
+    { email: 'future.student@example.com', first_name: 'Mary' },
+    { date: 'June 25, 2026' } // 5 days from June 20
+  );
+  
+  const briefResults = await testService.checkAndTriggerPreClassBriefs(today);
+  
+  assert(briefResults.success === true, 'checkAndTriggerPreClassBriefs returns success.');
+  assert(briefResults.results.length === 1, 'Only student 3 days away is triggered.');
+  assert(briefResults.results[0].email === 'active.student@example.com', 'Correct student email triggered.');
+  assert(briefResults.results[0].triggered === true, 'Workflow B trigger flag set.');
+  assert(briefResults.results[0].emailContent.subject === 'What to wear and what to expect (3 days until class!)', 'Workflow B triggered email subject matches.');
+
+  // Verify other ESP providers for Workflow B
+  const ckService = new EmailService({ EMAIL_PROVIDER: 'convertkit', CONVERTKIT_API_KEY: 'test' });
+  const ckResult = await ckService.checkAndTriggerPreClassBriefs();
+  assert(ckResult.success === true, 'ConvertKit checkAndTriggerPreClassBriefs returns success.');
+  assert(ckResult.message.includes('convertkit'), 'ConvertKit message includes provider name.');
+
+  const mlService = new EmailService({ EMAIL_PROVIDER: 'mailerlite', MAILERLITE_API_KEY: 'test' });
+  const mlResult = await mlService.checkAndTriggerPreClassBriefs();
+  assert(mlResult.success === true, 'MailerLite checkAndTriggerPreClassBriefs returns success.');
+  assert(mlResult.message.includes('mailerlite'), 'MailerLite message includes provider name.');
+
+  const brService = new EmailService({ EMAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'test' });
+  const brResult = await brService.checkAndTriggerPreClassBriefs();
+  assert(brResult.success === true, 'Brevo checkAndTriggerPreClassBriefs returns success.');
+  assert(brResult.message.includes('brevo'), 'Brevo message includes provider name.');
+
+  // Test Case 4: Workflow C Trigger Simulation (Review Generation)
+  console.log('\n--- Testing Workflow C (Review Generation Engine) ---');
+  
+  // Register Alice whose class was on June 19, 2026
+  await testService.registerStudent(
+    { email: 'past.student@example.com', first_name: 'Alice' },
+    { date: 'June 19, 2026' } // 1 day ago from June 20
+  );
+  
+  // Re-add Student_Active tag to Alice for the test
+  const aliceSub = testService.mockDatabase.subscribers.find(s => s.email === 'past.student@example.com');
+  if (aliceSub && !aliceSub.tags.includes('Student_Active')) {
+    aliceSub.tags.push('Student_Active');
+  }
+
+  const reviewResults = await testService.checkAndTriggerReviewEmails(today);
+  
+  assert(reviewResults.success === true, 'checkAndTriggerReviewEmails returns success.');
+  assert(reviewResults.results.length === 1, 'Only student 1 day post-class is triggered.');
+  assert(reviewResults.results[0].email === 'past.student@example.com', 'Correct student email triggered for review.');
+  assert(reviewResults.results[0].triggered === true, 'Workflow C trigger flag set.');
+  assert(reviewResults.results[0].emailContent.subject === 'You did it! 🎉 (Plus, a quick favor...)', 'Workflow C triggered email subject matches.');
+  
+  // Alice should be moved to Alumni
+  assert(!aliceSub.tags.includes('Student_Active'), 'Alice is no longer tagged as active.');
+  assert(aliceSub.tags.includes('Student_Alumni'), 'Alice is tagged as alumni.');
 
   console.log('\n--- TEST SUITE SUMMARY ---');
   if (failedTestsCount === 0) {

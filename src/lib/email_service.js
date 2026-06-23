@@ -250,6 +250,63 @@ ${this.instructorSignature}`
   }
 
   /**
+   * Action: Check all active subscribers and trigger Email 3 if class date is 1 day in the past (Workflow C).
+   * Also transitions subscriber tag/group/list from Active to Alumni.
+   */
+  async checkAndTriggerReviewEmails(today = new Date()) {
+    const results = [];
+    
+    // Helper to parse date containing "at" or similar human formats
+    const parseClassDate = (dateStr) => {
+      if (!dateStr) return new Date(NaN);
+      const cleanStr = dateStr.replace(/\bat\b/gi, '').replace(/\s+/g, ' ').trim();
+      return new Date(cleanStr);
+    };
+
+    if (this.provider === 'mock') {
+      for (const sub of this.mockDatabase.subscribers) {
+        if (sub.tags.includes('Student_Active') && sub.fields.class_date) {
+          const classDate = parseClassDate(sub.fields.class_date);
+          if (isNaN(classDate.getTime())) {
+            console.warn(`[MOCK ESP] Invalid class date format: ${sub.fields.class_date}`);
+            continue;
+          }
+          
+          const timeDiff = today.getTime() - classDate.getTime();
+          const diffInDays = timeDiff / (24 * 60 * 60 * 1000);
+          
+          // Trigger if the class is between 0.5 and 1.5 days ago (centered on 1 day / 24 hours)
+          if (diffInDays >= 0.5 && diffInDays <= 1.5) {
+            // Move tag from Student_Active to Student_Alumni
+            await this.transitionToAlumni(sub.email);
+            
+            const emailContent = this.getEmailTemplate(3, sub.first_name, { 
+              date: sub.fields.class_date,
+              title: 'Idaho Enhanced Concealed Carry for Women'
+            });
+            results.push({
+              email: sub.email,
+              success: true,
+              triggered: true,
+              emailContent
+            });
+          }
+        }
+      }
+      return { success: true, results };
+    }
+    
+    // In live modes (ConvertKit, MailerLite, Brevo), date-based automation is governed directly at the ESP.
+    // However, we can simulate checking or trigger an action.
+    return {
+      success: true,
+      message: `Review generation engine automation is governed by the ESP (${this.provider}) based on the custom field 'class_date'.`,
+      simulatedResults: results
+    };
+  }
+
+
+  /**
    * Action: Move tag from Student_Active to Student_Alumni (Workflow C trigger).
    */
   async transitionToAlumni(email) {

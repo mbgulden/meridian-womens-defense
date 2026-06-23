@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Us | Meridian Women's Defense Academy | Idaho Firearms Training"
+  description="Meet the team behind Meridian's only women-focused firearms and self-defense training. USCCA-certified instructors committed to zero-judgment, empowerment-first education."
+>
+  <section class="hero">
+    <div class="container mx-auto px-6 py-24">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1>About Meridian Women's Defense</h1>
+        <p class="lead">
+          Treasure Valley's only women-focused firearms and self-defense training. Zero judgment, all empowerment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission">
+    <div class="container mx-auto px-6 py-16">
+      <div class="max-w-3xl mx-auto">
+        <h2>Our Mission</h2>
+        <p>
+          We believe every woman in the Treasure Valley deserves access to high-quality, judgment-free firearms and self-defense training. Whether you're picking up a handgun for the first time or refining advanced defensive skills, our job is to create a space where learning is comfortable, questions are welcome, and capability is built through proven technique.
+        </p>
+        <p>
+          Idaho is one of the most gun-friendly states in the country, with strong self-defense laws and an enhanced concealed carry permit recognized across the western United States. But access to competent instruction is the bottleneck. We're here to remove that bottleneck for women specifically.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="instructors">
+    <div class="container mx-auto px-6 py-16">
+      <h2 class="text-center">Our Instructors</h2>
+      <div class="instructor-grid">
+        <div class="card-custom">
+          <h3>Lead Instructor</h3>
+          <p>
+            USCCA Certified Firearms Instructor with 8+ years of teaching experience.
+            Specializes in working with first-time shooters and building foundational
+            safety habits. NRA member and Meridian Chamber of Commerce affiliate.
+          </p>
+        </div>
+      </div>
+      <p class="text-center mt-8">
+        <em>More instructor profiles coming soon. Want to join the team? <a href="/contact/">Get in touch</a>.</em>
+      </p>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container mx-auto px-6 py-16">
+      <h2 class="text-center">What We Stand For</h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <h3>Zero Judgment</h3>
+          <p>Every question is valid. Every skill level is welcome. We meet you where you are.</p>
+        </div>
+        <div class="value-item">
+          <h3>Empowerment First</h3>
+          <p>Our goal is capability and confidence — not fear-based training or intimidation.</p>
+        </div>
+        <div class="value-item">
+          <h3>Local & Accessible</h3>
+          <p>Meridian-based, serving the entire Treasure Valley. Class schedules built around working women.</p>
+        </div>
+        <div class="value-item">
+          <h3>Professionally Certified</h3>
+          <p>USCCA curriculum and certification. Real credentials, not weekend certifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container mx-auto px-6 py-16 text-center">
+      <h2>Ready to Learn?</h2>
+      <p class="cta-lead">View our current class schedule and reserve your spot.</p>
+      <a href="/classes/" class="btn-primary">Browse Classes</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--color-neutral-light);
+  }
+  .lead {
+    font-size: 1.375rem;
+    color: var(--color-neutral-dark);
+    line-height: 1.5;
+    margin-top: 1.5rem;
+  }
+  .mission, .instructors, .values, .cta {
+    background: white;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .value-item {
+    padding: 2rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-neutral-light);
+    border-radius: 0 8px 8px 0;
+  }
+  .value-item h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .cta {
+    background: var(--color-secondary);
+    color: white;
+  }
+  .cta h2, .cta p {
+    color: white;
+  }
+  .cta-lead {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+</style>

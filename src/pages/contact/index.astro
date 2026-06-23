@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact | Meridian Women's Defense Academy | Idaho Firearms Training"
+  description="Get in touch with Meridian Women's Defense Academy. Located in Meridian, Idaho, serving the Treasure Valley. Book a class, ask a question, or schedule a private session."
+>
+  <section class="hero">
+    <div class="container mx-auto px-6 py-20">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1>Get in Touch</h1>
+        <p class="lead">
+          Questions about classes, private instruction, or group bookings?
+          We'd love to hear from you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-info">
+    <div class="container mx-auto px-6 py-16">
+      <div class="contact-grid">
+        <div class="contact-card card-custom">
+          <h2>Phone</h2>
+          <p class="contact-detail">
+            <a href="tel:+12085551234">(208) 555-1234</a>
+          </p>
+          <p class="contact-note">
+            Text or call. We return messages within one business day.
+          </p>
+        </div>
+
+        <div class="contact-card card-custom">
+          <h2>Email</h2>
+          <p class="contact-detail">
+            <a href="mailto:hello@meridianwomensdefense.com">hello@meridianwomensdefense.com</a>
+          </p>
+          <p class="contact-note">
+            Best for detailed questions. Reply within 24 hours.
+          </p>
+        </div>
+
+        <div class="contact-card card-custom">
+          <h2>Location</h2>
+          <address class="contact-detail">
+            123 E Main St<br />
+            Meridian, ID 83642
+          </address>
+          <p class="contact-note">
+            Class location disclosed upon booking confirmation.
+          </p>
+        </div>
+
+        <div class="contact-card card-custom">
+          <h2>Hours</h2>
+          <p class="contact-detail">
+            Classes held:<br />
+            Weekday evenings + Saturdays
+          </p>
+          <p class="contact-note">
+            Private instruction by appointment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-form">
+    <div class="container mx-auto px-6 py-16">
+      <div class="max-w-2xl mx-auto">
+        <h2>Send a Message</h2>
+        <p class="form-intro">
+          Fill out the form below and we'll get back to you within one business day.
+        </p>
+
+        <form class="contact-form-fields" name="contact" method="POST" data-netlify="true">
+          <div class="form-row">
+            <label for="name" class="form-label-custom">Your Name</label>
+            <input type="text" id="name" name="name" required class="form-input-custom" />
+          </div>
+
+          <div class="form-row">
+            <label for="email" class="form-label-custom">Email</label>
+            <input type="email" id="email" name="email" required class="form-input-custom" />
+          </div>
+
+          <div class="form-row">
+            <label for="phone" class="form-label-custom">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" class="form-input-custom" />
+          </div>
+
+          <div class="form-row">
+            <label for="interest" class="form-label-custom">What are you interested in?</label>
+            <select id="interest" name="interest" class="form-input-custom">
+              <option value="">Select...</option>
+              <option value="enhanced-ccw">Enhanced Concealed Carry class</option>
+              <option value="private-lesson">Private instruction</option>
+              <option value="group-booking">Group booking (party of 3+)</option>
+              <option value="general">General question</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="message" class="form-label-custom">Your Message</label>
+            <textarea id="message" name="message" rows="6" required class="form-input-custom"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Send Message</button>
+
+          <p class="form-disclaimer">
+            <em>Form submission placeholder. Final implementation
+            will integrate with Formspree or Netlify Forms
+            (per GRO-2154, Automation Workflow D).</em>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--color-neutral-light);
+  }
+  .lead {
+    font-size: 1.25rem;
+    color: var(--color-neutral-dark);
+    line-height: 1.5;
+    margin-top: 1.5rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .contact-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .contact-detail {
+    font-size: 1.125rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+  .contact-detail a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .contact-detail a:hover {
+    text-decoration: underline;
+  }
+  .contact-note {
+    font-size: 0.875rem;
+    color: var(--color-neutral-dark);
+  }
+  .contact-form {
+    background: var(--color-neutral-light);
+  }
+  .form-intro {
+    color: var(--color-neutral-dark);
+    margin-bottom: 2rem;
+  }
+  .contact-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .form-row {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-disclaimer {
+    font-size: 0.875rem;
+    color: var(--color-neutral-dark);
+    margin-top: 1rem;
+    text-align: center;
+  }
+</style>

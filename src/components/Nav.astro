@@ -1,0 +1,116 @@
+---
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) => {
+  if (path === '/') return currentPath === '/';
+  return currentPath.startsWith(path);
+};
+---
+
+<header class="site-header">
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="container mx-auto px-6 flex justify-between items-center text-sm">
+      <div class="hidden md:flex gap-4">
+        <a href="tel:+12085551234" class="hover:text-accent">(208) 555-1234</a>
+        <a href="mailto:hello@meridianwomensdefense.com" class="hover:text-accent">hello@meridianwomensdefense.com</a>
+      </div>
+      <div class="text-xs text-neutral-dark">
+        Serving: Meridian, Boise, Eagle, Kuna, Nampa, Caldwell, Star
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation -->
+  <nav class="primary-nav">
+    <div class="container mx-auto px-6 flex justify-between items-center py-4">
+      <a href="/" class="brand">
+        <span class="brand-name">Meridian Women's Defense</span>
+      </a>
+
+      <ul class="nav-links hidden md:flex items-center gap-8">
+        <li><a href="/" class:list={[isActive('/') && 'is-active']}>Home</a></li>
+        <li><a href="/about/" class:list={[isActive('/about') && 'is-active']}>About Us</a></li>
+        <li><a href="/classes/" class:list={[isActive('/classes') && 'is-active']}>Classes</a></li>
+        <li><a href="/contact/" class:list={[isActive('/contact') && 'is-active']}>Contact</a></li>
+        <li>
+          <a href="/classes/idaho-enhanced-concealed-carry-for-women/" class="btn-primary">
+            Reserve Your Spot
+          </a>
+        </li>
+      </ul>
+
+      <button class="md:hidden mobile-toggle" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu (hidden by default) -->
+    <ul class="mobile-menu hidden md:hidden">
+      <li><a href="/" class:list={[isActive('/') && 'is-active']}>Home</a></li>
+      <li><a href="/about/" class:list={[isActive('/about') && 'is-active']}>About Us</a></li>
+      <li><a href="/classes/" class:list={[isActive('/classes') && 'is-active']}>Classes</a></li>
+      <li><a href="/contact/" class:list={[isActive('/contact') && 'is-active']}>Contact</a></li>
+      <li><a href="/classes/idaho-enhanced-concealed-carry-for-women/" class="btn-primary">Reserve Your Spot</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    background: white;
+    border-bottom: 1px solid #E2E8F0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .utility-bar {
+    background: var(--color-neutral-light);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .brand {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  .brand-name {
+    display: inline-block;
+  }
+  .nav-links a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover,
+  .nav-links a.is-active {
+    color: var(--color-accent);
+  }
+  .mobile-toggle {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+  }
+  .mobile-menu {
+    background: white;
+    border-top: 1px solid #E2E8F0;
+    padding: 1rem 0;
+    list-style: none;
+  }
+  .mobile-menu li {
+    padding: 0.75rem 1.5rem;
+  }
+  .mobile-menu a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+</style>

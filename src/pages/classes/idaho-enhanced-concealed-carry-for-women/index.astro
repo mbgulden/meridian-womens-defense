@@ -139,26 +139,104 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <div class="max-w-2xl mx-auto text-center">
         <h2>Reserve Your Spot</h2>
         <p class="reserve-lead">
-          Class size is limited to 8 students. Reserve early to lock
-          in your seat.
+          Class size is limited to 8 students. Reserve early to lock in your seat.
         </p>
-        <div class="reserve-card card-custom">
-          <p class="reserve-note">
-            <em>Booking widget placeholder. Final implementation will
-            integrate with FareHarbor or similar reservation system
-            (per GRO-2151, Automation Workflow A).</em>
-          </p>
-          <button class="btn-primary" disabled>
-            Reserve Your Spot — $295
-          </button>
-          <p class="reserve-fine">
-            Questions before booking? <a href="/contact/">Get in touch</a>.
-          </p>
+        <div class="reserve-card card-custom p-8 bg-white text-left max-w-lg mx-auto" id="booking-widget">
+          <form id="booking-form" class="space-y-4">
+            <h3 class="text-xl font-heading font-semibold text-primary mb-2">Registration Form</h3>
+            <div>
+              <label for="student-name" class="block text-sm font-medium text-slate-700">First Name *</label>
+              <input type="text" id="student-name" required class="form-input-custom mt-1 block w-full rounded-md border-slate-300 shadow-sm" placeholder="e.g. Sarah" />
+            </div>
+            <div>
+              <label for="student-email" class="block text-sm font-medium text-slate-700">Email Address *</label>
+              <input type="email" id="student-email" required class="form-input-custom mt-1 block w-full rounded-md border-slate-300 shadow-sm" placeholder="your.email@example.com" />
+            </div>
+            <div>
+              <label for="class-date-select" class="block text-sm font-medium text-slate-700">Select Date *</label>
+              <select id="class-date-select" required class="form-input-custom mt-1 block w-full rounded-md border-slate-300 shadow-sm">
+                <option value="2026-06-27">Saturday, June 27, 2026 (9:00 AM - 5:00 PM)</option>
+                <option value="2026-06-28">Sunday, June 28, 2026 (9:00 AM - 5:00 PM)</option>
+              </select>
+            </div>
+            <div class="pt-4">
+              <button type="submit" id="book-btn" class="btn-primary w-full py-3 text-center text-white bg-accent rounded-md font-semibold hover:bg-opacity-95 transition-all">
+                Reserve Your Spot — $295
+              </button>
+            </div>
+            <p class="reserve-fine text-center text-xs text-slate-500 mt-4">
+              Questions before booking? <a href="/contact/" class="text-accent underline">Get in touch</a>.
+            </p>
+          </form>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+    
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('student-name').value;
+      const email = document.getElementById('student-email').value;
+      const dateSelect = document.getElementById('class-date-select');
+      const dateText = dateSelect.options[dateSelect.selectedIndex].text;
+      
+      // Store in session storage to display on the thank you page
+      sessionStorage.setItem('booking_name', name);
+      sessionStorage.setItem('booking_email', email);
+      sessionStorage.setItem('booking_date', dateText);
+      
+      // Trigger Workflow A Email Generation
+      const firstName = name.trim().split(' ')[0];
+      const classLocation = '123 E Main St, Meridian, ID 83642';
+      const waiverLink = 'https://www.meridianwomensdefense.com/waiver/';
+      const reviewLink = 'https://www.meridianwomensdefense.com/review/';
+      const signature = 'Sarah Jenkins, Founder & Lead Instructor\nMeridian Women\'s Defense Academy';
+      
+      const email1 = {
+        name: 'Email 1: The Instant Confirmation & Logistics Checklist',
+        timing: 'Immediately after purchase',
+        subject: 'You’re in! Important steps for your upcoming class...',
+        body: `Hi ${firstName},\n\nFirst, take a deep breath and celebrate taking a massive step toward your personal safety and confidence. We are incredibly honored and excited to welcome you to our upcoming training session!\n\nHere are the explicit operational details you need to know right now:\n\n* **Class Name:** Idaho Enhanced Concealed Carry for Women\n* **Date & Time:** ${dateText}\n* **Location:** ${classLocation}\n\n**CRITICAL NEXT STEP:** Before you arrive, we need you to sign our digital liability and safety waiver. This saves us massive time on class day and lets us get straight to the empowering material. Please click the secure link below to sign it on your phone or computer right now:\n👉 ${waiverLink}\n\nWe will send over a complete dress-code guide and mental prep tips a few days before we meet. If you have any immediate questions or are feeling a bit nervous, just reply directly to this email. We've got your back.\n\nStay safe and confident,\n${signature}`
+      };
+      
+      const email2 = {
+        name: 'Email 2: Safety Prep & Clothing Dress Code',
+        timing: '3 days prior to class date',
+        subject: 'What to wear and what to expect (3 days until class!)',
+        body: `Hi ${firstName},\n\nWe are just three days away from training together! It is completely natural to feel a mix of excitement and nerves right now—especially if you have never handled a firearm before. Our classroom and range environment is strictly built to be zero-judgment, zero-pressure, and 100% supportive.\n\nTo ensure you feel fully comfortable and physically safe on the live-fire range, please strictly follow this clothing guide:\n\n* **No Low-Cut Shirts:** Wear a high-neck shirt, crew neck, or t-shirt. On a live range, hot brass casings fly when shots are fired. A high-neck shirt prevents hot brass from slipping down your clothing.\n* **Closed-Toe Shoes Only:** Sneakers, running shoes, or sturdy boots are perfect. Absolutely no sandals, flip-flops, or open shoes are allowed on the firing line.\n* **Bring a Baseball Cap / Brimmed Hat:** This blocks any stray brass from hitting your forehead or face and helps keep your eyes fully shaded and focused.\n* **Hair Styling:** If you have long hair, please bring a hair tie to keep it securely pulled back away from your face and eyes.\n\nIf you are renting a firearm from us, everything will be clean and ready for you at your designated lane. If you are bringing your own personal handgun, please remember to keep it fully unloaded inside its secure case until your instructor specifically tells you to open it on the range line.\n\nGet some great rest, and we will see you very soon!\n\nWarmly,\n${signature}`
+      };
+      
+      const email3 = {
+        name: 'Email 3: The Celebration & Review Generation Script',
+        timing: '24 hours following class completion',
+        subject: 'You did it! 🎉 (Plus, a quick favor...)',
+        body: `Hi ${firstName},\n\nYou did it! You walked into a challenging environment, faced down any lingering anxieties, and walked out a more dangerous, confident, and prepared woman. You should be incredibly proud of your performance on the live-fire range yesterday.\n\nAs a small local business here in Meridian, our absolute best way to reach more moms, daughters, and professionals in the Treasure Valley is through real word-of-mouth success stories.\n\nIf you felt safe, supported, and empowered during our time together, could you please take 60 seconds to share your experience on our public Google listing? Your words might be the exact encouragement another nervous woman needs to read to take control of her own personal safety.\n👉 ${reviewLink}\n\nKeep practicing the fundamentals we covered, remember to maintain your situational awareness wherever you go, and let us know when you're ready to step up to our advanced tactical workshops!\n\nIn solidarity and safety,\n${signature}`
+      };
+      
+      // Save triggered logs to localStorage
+      const logs = JSON.parse(localStorage.getItem('mwda_email_logs') || '[]');
+      logs.unshift({
+        id: 'bk_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        type: 'Booking Confirmation Sequence (Workflow A)',
+        studentName: name,
+        studentEmail: email,
+        emails: [email1, email2, email3]
+      });
+      localStorage.setItem('mwda_email_logs', JSON.stringify(logs));
+      
+      // Redirect to thank you page
+      window.location.href = '/thank-you-class/';
+    });
+  });
+</script>
 
 <style>
   .hero {

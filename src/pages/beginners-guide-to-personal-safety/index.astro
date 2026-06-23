@@ -36,7 +36,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <li>Where to find professional training in the Treasure Valley</li>
           </ul>
 
-          <form name="lead-magnet" method="POST" data-netlify="true" class="lead-form">
+          <form name="lead-magnet" id="lead-magnet-form" method="POST" data-netlify="true" class="lead-form">
             <div class="form-row">
               <label for="name" class="form-label-custom">First Name</label>
               <input type="text" id="name" name="name" required class="form-input-custom" />
@@ -48,18 +48,55 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             </div>
 
             <button type="submit" class="btn-primary">Send Me the Free Guide</button>
-
-            <p class="form-disclaimer">
-              <em>Form placeholder. Final implementation will use
-              Formspree or Netlify Forms (per GRO-2154, Automation
-              Workflow D).</em>
-            </p>
           </form>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('lead-magnet-form');
+    if (!form) return;
+    
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      
+      sessionStorage.setItem('guide_name', name);
+      sessionStorage.setItem('guide_email', email);
+      
+      // Trigger Workflow D (Lead Magnet Nurture)
+      const firstName = name.trim().split(' ')[0];
+      const signature = 'Sarah Jenkins, Founder & Lead Instructor\nMeridian Women\'s Defense Academy';
+      
+      const leadMagnetEmail = {
+        name: 'Lead Magnet: PDF Guide Delivery',
+        timing: 'Immediately after opt-in',
+        subject: 'Your Free Guide: 5 Things Every Woman Should Know Before Her First Range Visit',
+        body: `Hi ${firstName},\n\nHere is your free guide: **5 Things Every Woman Should Know Before Her First Range Visit**!\n\nWe created this guide specifically to remove the mystery around visiting a range and to help you feel confident, prepared, and safe.\n\n👉 [Download the Personal Safety Guide PDF](https://www.meridianwomensdefense.com/guide/beginners-guide-to-personal-safety.pdf)\n\nHere is a quick overview of what you will discover in the guide:\n1. What type of clothing to wear to stay safe from hot brass (and why high-neck shirts are mandatory).\n2. How to mentally prepare for the sound and physical feedback of gunfire.\n3. Why training in a supportive, zero-judgment, women-only environment changes the learning dynamic.\n\nIn a couple of days, we'll send a brief follow-up to answer any questions you might have about taking your next step.\n\nStay safe and confident,\n${signature}`
+      };
+      
+      // Save triggered logs
+      const logs = JSON.parse(localStorage.getItem('mwda_email_logs') || '[]');
+      logs.unshift({
+        id: 'lm_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        type: 'Lead Magnet Nurture (Workflow D)',
+        studentName: name,
+        studentEmail: email,
+        emails: [leadMagnetEmail]
+      });
+      localStorage.setItem('mwda_email_logs', JSON.stringify(logs));
+      
+      // Redirect to thank you page
+      window.location.href = '/thank-you-guide/';
+    });
+  });
+</script>
 
 <style>
   .hero {

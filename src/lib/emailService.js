@@ -34,7 +34,12 @@ export function generateEmails({
       service.getEmailTemplate(2, firstName, classDetails),
       service.getEmailTemplate(3, firstName, classDetails)
     ],
-    leadMagnet: service.getEmailTemplate(4, firstName, classDetails)
+    leadMagnet: service.getEmailTemplate(4, firstName, classDetails),
+    leadMagnetSequence: [
+      service.getEmailTemplate(4, firstName, classDetails),
+      service.getEmailTemplate(5, firstName, classDetails),
+      service.getEmailTemplate(6, firstName, classDetails)
+    ]
   };
 }
 
@@ -53,8 +58,11 @@ export async function triggerESP({
     MAILERLITE_API_KEY: apiKey,
     BREVO_API_KEY: apiKey,
     CONVERTKIT_FORM_ID: options.formId,
-    MAILERLITE_GROUP_ACTIVE_ID: options.groupId || tags[0],
-    BREVO_LIST_ACTIVE_ID: options.listIds ? options.listIds[0] : null
+    CONVERTKIT_TAG_LEAD_MAGNET_ID: options.tagLeadMagnetId,
+    MAILERLITE_GROUP_ACTIVE_ID: options.groupId || (tags.includes('Student_Active') ? tags[0] : null),
+    MAILERLITE_GROUP_LEAD_MAGNET_ID: options.groupLeadMagnetId || (tags.includes('Lead_Magnet_SafetyGuide') ? options.groupId : null),
+    BREVO_LIST_ACTIVE_ID: tags.includes('Student_Active') && options.listIds ? options.listIds[0] : null,
+    BREVO_LIST_LEAD_MAGNET_ID: options.listLeadMagnetId || (tags.includes('Lead_Magnet_SafetyGuide') && options.listIds ? options.listIds[0] : null)
   });
   
   const student = { email, first_name: name };
@@ -62,6 +70,8 @@ export async function triggerESP({
   
   if (tags.includes('Student_Alumni')) {
     return service.transitionToAlumni(email);
+  } else if (tags.includes('Lead_Magnet_SafetyGuide')) {
+    return service.registerLeadMagnet(student);
   } else {
     return service.registerStudent(student, classDetails);
   }

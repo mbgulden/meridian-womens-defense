@@ -349,7 +349,44 @@ import '../../styles/global.css';
 						btnLoader.classList.remove('hidden');
 						submitBtn.classList.add('opacity-90', 'cursor-not-allowed');
 
-						// Simulate secure submission & redirect to thank you page after 800ms
+						// Simulate registration and save email dispatch logs to localStorage
+						const signature = 'Sarah Jenkins, Founder & Lead Instructor\nMeridian Women\'s Defense Academy';
+						const firstName = nameInput.value.trim().split(' ')[0];
+						const email = emailInput.value.trim();
+
+						const email4 = {
+							name: 'Email 1: PDF Guide Delivery',
+							timing: 'Immediately after opt-in',
+							subject: 'Your Free Guide: 5 Things Every Woman Should Know Before Her First Range Visit',
+							body: `Hi ${firstName},\n\nHere is your free guide: **5 Things Every Woman Should Know Before Her First Range Visit**!\n\nWe created this guide specifically to remove the mystery around visiting a range and to help you feel confident, prepared, and safe.\n\n👉 [Download the Personal Safety Guide PDF](https://www.meridianwomensdefense.com/guide/beginners-guide-to-personal-safety.pdf)\n\nHere is a quick overview of what you will discover in the guide:\n1. What type of clothing to wear to stay safe from hot brass (and why high-neck shirts are mandatory).\n2. How to mentally prepare for the sound and physical feedback of gunfire.\n3. Why training in a supportive, zero-judgment, women-only environment changes the learning dynamic.\n\nIn a couple of days, we'll send a brief follow-up to answer any questions you might have about taking your next step.\n\nStay safe and confident,\n\n${signature}`
+						};
+
+						const email5 = {
+							name: 'Email 2: Check-in & Soft Pitch',
+							timing: '2 days after opt-in',
+							subject: 'How did the safety guide help you? (Plus a small invitation...)',
+							body: `Hi ${firstName},\n\nI hope you've had a chance to look over the personal safety guide we sent you a couple of days ago!\n\nOne of the most common things we hear from women who are new to firearms is that simply knowing what to wear and what to expect mentally makes their first range experience 10x more comfortable.\n\nIf you are ready to take the next step and turn that knowledge into hands-on confidence, we would love to invite you to join us for our flagship class: **Idaho Enhanced Concealed Carry for Women**.\n\nThis 4-hour class is built specifically for women, is 100% beginner-friendly, and covers:\n* Safe firearm handling and storage\n* Idaho's use-of-force laws\n* Concealment options tailored for women's wardrobes\n* Individualized range instruction in a highly supportive environment\n\nYou don't need any prior experience, and we even offer handgun rentals if you don't own one yet.\n\n👉 [Reserve Your Spot - $125](https://www.meridianwomensdefense.com/classes/idaho-enhanced-concealed-carry-for-women/)\n\nIf you have any questions or are feeling a bit nervous about attending a class, please reply directly to this email. We're here to help you feel safe and empowered.\n\nStay safe and confident,\n\n${signature}`
+						};
+
+						const email6 = {
+							name: 'Email 3: Overcoming Range Anxiety',
+							timing: '4 days after opt-in',
+							subject: 'A quick question about range anxiety...',
+							body: `Hi ${firstName},\n\nIt is completely normal to feel anxious or intimidated by the idea of stepping onto a gun range. In fact, almost every student we train tells us they felt nervous before their first class.\n\nThe most common fear is: *"What if I make a mistake and everyone judges me?"*\n\nI want to reassure you that at Meridian Women's Defense Academy, we have a strict **zero-judgment, zero-ego** policy. Our classes are designed from the ground up to be supportive, patient, and empowering. We focus on building your confidence step-by-step.\n\nHere is what you get when you train with us:\n* Certification for the Idaho Enhanced Concealed Carry permit (recognized in 30+ states)\n* Small class sizes for personalized, one-on-one attention\n* Safe, professional instruction from certified female instructors\n\nIf you are ready to build a life-saving skill set in a space where you are fully supported, we would be honored to train you.\n\n👉 [Explore Classes & Reserve Your Spot](https://www.meridianwomensdefense.com/classes/)\n\nWe hope to see you on the range soon!\n\nWarmly,\n\n${signature}`
+						};
+
+						const logs = JSON.parse(localStorage.getItem('mwda_email_logs') || '[]');
+						logs.unshift({
+							id: 'lm_' + Date.now(),
+							timestamp: new Date().toISOString(),
+							type: 'Lead Magnet Opt-In (Workflow D via MOCK)',
+							studentName: nameInput.value.trim(),
+							studentEmail: email,
+							emails: [email4, email5, email6]
+						});
+						localStorage.setItem('mwda_email_logs', JSON.stringify(logs));
+
+						// Redirect to thank you page after 800ms
 						setTimeout(() => {
 							window.location.href = '/thank-you-guide/';
 						}, 800);

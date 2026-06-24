@@ -69,6 +69,24 @@ async function runTests() {
   assert(leadMagnet.body.includes('Hi Sarah,'), 'Lead magnet greeting parses first name correctly.');
   assert(leadMagnet.body.includes('https://www.meridianwomensdefense.com/guide/beginners-guide-to-personal-safety.pdf'), 'Lead magnet email contains correct PDF guide download link.');
 
+  // Validate Lead Magnet Sequence of 3 Emails
+  const { leadMagnetSequence } = generated;
+  assert(leadMagnetSequence.length === 3, 'Workflow D generated exactly 3 emails in sequence.');
+  
+  // Lead Magnet Email 1 (case 4)
+  assert(leadMagnetSequence[0].subject.includes('Your Free Guide'), 'Workflow D Email 1 subject correct.');
+  assert(leadMagnetSequence[0].body.includes('👉 [Download the Personal Safety Guide PDF]'), 'Workflow D Email 1 contains PDF download.');
+  
+  // Lead Magnet Email 2 (case 5)
+  assert(leadMagnetSequence[1].subject.includes('safety guide'), 'Workflow D Email 2 subject matches soft pitch.');
+  assert(leadMagnetSequence[1].body.includes('Idaho Enhanced Concealed Carry for Women'), 'Workflow D Email 2 references class name.');
+  assert(leadMagnetSequence[1].body.includes('https://www.meridianwomensdefense.com/classes/idaho-enhanced-concealed-carry-for-women/'), 'Workflow D Email 2 contains link to class detail page.');
+
+  // Lead Magnet Email 3 (case 6)
+  assert(leadMagnetSequence[2].subject.includes('range anxiety'), 'Workflow D Email 3 subject matches anxiety check.');
+  assert(leadMagnetSequence[2].body.includes('zero-judgment, zero-ego'), 'Workflow D Email 3 references supportive environment.');
+  assert(leadMagnetSequence[2].body.includes('https://www.meridianwomensdefense.com/classes/'), 'Workflow D Email 3 contains classes roster link.');
+
   // Test Case 2: ESP Integrations (Mock Mode)
   console.log('\n--- Testing ESP Integration Mock Triggers ---');
   
@@ -113,6 +131,40 @@ async function runTests() {
   });
   assert(mockBrevoTrigger.success === true, 'Mock Brevo trigger returns success.');
   assert(mockBrevoTrigger.mode === 'mock', 'Mock Brevo trigger runs in mock mode.');
+
+  console.log('\n--- Testing Lead Magnet Opt-In Triggers (Workflow D) ---');
+  const mockLeadMagnetCK = await triggerESP({
+    provider: 'convertkit',
+    apiKey: '',
+    email: 'sarah.jenkins@example.com',
+    name: 'Sarah Jenkins',
+    tags: ['Lead_Magnet_SafetyGuide']
+  });
+  assert(mockLeadMagnetCK.success === true, 'Mock ConvertKit Lead Magnet trigger returns success.');
+  assert(mockLeadMagnetCK.mode === 'mock', 'Mock ConvertKit Lead Magnet trigger runs in mock mode.');
+  assert(mockLeadMagnetCK.tags.includes('Lead_Magnet_SafetyGuide'), 'Mock ConvertKit Lead Magnet trigger tags subscriber as Lead_Magnet_SafetyGuide.');
+
+  const mockLeadMagnetML = await triggerESP({
+    provider: 'mailerlite',
+    apiKey: '',
+    email: 'sarah.jenkins@example.com',
+    name: 'Sarah Jenkins',
+    tags: ['Lead_Magnet_SafetyGuide']
+  });
+  assert(mockLeadMagnetML.success === true, 'Mock MailerLite Lead Magnet trigger returns success.');
+  assert(mockLeadMagnetML.mode === 'mock', 'Mock MailerLite Lead Magnet trigger runs in mock mode.');
+  assert(mockLeadMagnetML.tags.includes('Lead_Magnet_SafetyGuide'), 'Mock MailerLite Lead Magnet trigger tags subscriber as Lead_Magnet_SafetyGuide.');
+
+  const mockLeadMagnetBR = await triggerESP({
+    provider: 'brevo',
+    apiKey: '',
+    email: 'sarah.jenkins@example.com',
+    name: 'Sarah Jenkins',
+    tags: ['Lead_Magnet_SafetyGuide']
+  });
+  assert(mockLeadMagnetBR.success === true, 'Mock Brevo Lead Magnet trigger returns success.');
+  assert(mockLeadMagnetBR.mode === 'mock', 'Mock Brevo Lead Magnet trigger runs in mock mode.');
+  assert(mockLeadMagnetBR.tags.includes('Lead_Magnet_SafetyGuide'), 'Mock Brevo Lead Magnet trigger tags subscriber as Lead_Magnet_SafetyGuide.');
 
   // Test Case 3: Workflow B Trigger Simulation (Pre-Class Safety Brief)
   console.log('\n--- Testing Workflow B (Pre-Class Safety Brief) ---');

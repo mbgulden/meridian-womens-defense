@@ -28,16 +28,19 @@ class EmailService {
       formId: config.CONVERTKIT_FORM_ID || process.env.CONVERTKIT_FORM_ID || '',
       tagActiveId: config.CONVERTKIT_TAG_ACTIVE_ID || process.env.CONVERTKIT_TAG_ACTIVE_ID || '',
       tagAlumniId: config.CONVERTKIT_TAG_ALUMNI_ID || process.env.CONVERTKIT_TAG_ALUMNI_ID || '',
+      tagLeadMagnetId: config.CONVERTKIT_TAG_LEAD_MAGNET_ID || process.env.CONVERTKIT_TAG_LEAD_MAGNET_ID || '',
     };
     this.mailerlite = {
       apiKey: config.MAILERLITE_API_KEY || process.env.MAILERLITE_API_KEY || '',
       groupActiveId: config.MAILERLITE_GROUP_ACTIVE_ID || process.env.MAILERLITE_GROUP_ACTIVE_ID || '',
       groupAlumniId: config.MAILERLITE_GROUP_ALUMNI_ID || process.env.MAILERLITE_GROUP_ALUMNI_ID || '',
+      groupLeadMagnetId: config.MAILERLITE_GROUP_LEAD_MAGNET_ID || process.env.MAILERLITE_GROUP_LEAD_MAGNET_ID || '',
     };
     this.brevo = {
       apiKey: config.BREVO_API_KEY || process.env.BREVO_API_KEY || '',
       listActiveId: config.BREVO_LIST_ACTIVE_ID || process.env.BREVO_LIST_ACTIVE_ID || '',
       listAlumniId: config.BREVO_LIST_ALUMNI_ID || process.env.BREVO_LIST_ALUMNI_ID || '',
+      listLeadMagnetId: config.BREVO_LIST_LEAD_MAGNET_ID || process.env.BREVO_LIST_LEAD_MAGNET_ID || '',
     };
 
     if (this.provider === 'convertkit' && !this.convertkit.apiKey) this.provider = 'mock';
@@ -146,6 +149,61 @@ Stay safe and confident,
 ${this.instructorSignature}`
         };
 
+      case 5:
+        return {
+          subject: 'How did the safety guide help you? (Plus a small invitation...)',
+          body: `Hi ${studentFirstName},
+
+I hope you've had a chance to look over the personal safety guide we sent you a couple of days ago! 
+
+One of the most common things we hear from women who are new to firearms is that simply knowing what to wear and what to expect mentally makes their first range experience 10x more comfortable. 
+
+If you are ready to take the next step and turn that knowledge into hands-on confidence, we would love to invite you to join us for our flagship class: **Idaho Enhanced Concealed Carry for Women**.
+
+This 4-hour class is built specifically for women, is 100% beginner-friendly, and covers:
+* Safe firearm handling and storage
+* Idaho's use-of-force laws
+* Concealment options tailored for women's wardrobes
+* Individualized range instruction in a highly supportive environment
+
+You don't need any prior experience, and we even offer handgun rentals if you don't own one yet.
+
+👉 [Reserve Your Spot - $125](https://www.meridianwomensdefense.com/classes/idaho-enhanced-concealed-carry-for-women/)
+
+If you have any questions or are feeling a bit nervous about attending a class, please reply directly to this email. We're here to help you feel safe and empowered.
+
+Stay safe and confident,
+
+${this.instructorSignature}`
+        };
+
+      case 6:
+        return {
+          subject: 'A quick question about range anxiety...',
+          body: `Hi ${studentFirstName},
+
+It is completely normal to feel anxious or intimidated by the idea of stepping onto a gun range. In fact, almost every student we train tells us they felt nervous before their first class.
+
+The most common fear is: *"What if I make a mistake and everyone judges me?"*
+
+I want to reassure you that at Meridian Women's Defense Academy, we have a strict **zero-judgment, zero-ego** policy. Our classes are designed from the ground up to be supportive, patient, and empowering. We focus on building your confidence step-by-step.
+
+Here is what you get when you train with us:
+* Certification for the Idaho Enhanced Concealed Carry permit (recognized in 30+ states)
+* Small class sizes for personalized, one-on-one attention
+* Safe, professional instruction from certified female instructors
+
+If you are ready to build a life-saving skill set in a space where you are fully supported, we would be honored to train you.
+
+👉 [Explore Classes & Reserve Your Spot](https://www.meridianwomensdefense.com/classes/)
+
+We hope to see you on the range soon!
+
+Warmly,
+
+${this.instructorSignature}`
+        };
+
       default:
         throw new Error(`Unknown email number: ${emailNumber}`);
     }
@@ -192,6 +250,49 @@ ${this.instructorSignature}`
 
     if (this.provider === 'brevo') {
       return this._brevoAddSubscriber(email, firstName, this.brevo.listActiveId, { CLASS_DATE: classDate });
+    }
+
+    throw new Error(`Unsupported email provider: ${this.provider}`);
+  }
+
+  /**
+   * Action: Register user who downloaded the safety guide (Workflow D trigger).
+   * Sets tag "Lead_Magnet_SafetyGuide".
+   */
+  async registerLeadMagnet(student = {}) {
+    const email = student.email;
+    const firstName = student.first_name || 'Student';
+
+    if (!email) throw new Error('Email is required for lead magnet registration.');
+
+    if (this.provider === 'mock') {
+      let sub = this.mockDatabase.subscribers.find(s => s.email === email);
+      if (!sub) {
+        sub = { email, first_name: firstName, tags: [], fields: {} };
+        this.mockDatabase.subscribers.push(sub);
+      }
+      if (!sub.tags.includes('Lead_Magnet_SafetyGuide')) {
+        sub.tags.push('Lead_Magnet_SafetyGuide');
+      }
+      return { 
+        success: true, 
+        mode: 'mock', 
+        message: 'Lead magnet subscriber registered in mock ESP.', 
+        subscriber: sub,
+        tags: sub.tags 
+      };
+    }
+
+    if (this.provider === 'convertkit') {
+      return this._convertkitAddSubscriber(email, firstName, ['Lead_Magnet_SafetyGuide'], {});
+    }
+
+    if (this.provider === 'mailerlite') {
+      return this._mailerliteAddSubscriber(email, firstName, this.mailerlite.groupLeadMagnetId, {});
+    }
+
+    if (this.provider === 'brevo') {
+      return this._brevoAddSubscriber(email, firstName, this.brevo.listLeadMagnetId, {});
     }
 
     throw new Error(`Unsupported email provider: ${this.provider}`);
@@ -250,6 +351,63 @@ ${this.instructorSignature}`
   }
 
   /**
+   * Action: Check all active subscribers and trigger Email 3 if class date is 1 day in the past (Workflow C).
+   * Also transitions subscriber tag/group/list from Active to Alumni.
+   */
+  async checkAndTriggerReviewEmails(today = new Date()) {
+    const results = [];
+    
+    // Helper to parse date containing "at" or similar human formats
+    const parseClassDate = (dateStr) => {
+      if (!dateStr) return new Date(NaN);
+      const cleanStr = dateStr.replace(/\bat\b/gi, '').replace(/\s+/g, ' ').trim();
+      return new Date(cleanStr);
+    };
+
+    if (this.provider === 'mock') {
+      for (const sub of this.mockDatabase.subscribers) {
+        if (sub.tags.includes('Student_Active') && sub.fields.class_date) {
+          const classDate = parseClassDate(sub.fields.class_date);
+          if (isNaN(classDate.getTime())) {
+            console.warn(`[MOCK ESP] Invalid class date format: ${sub.fields.class_date}`);
+            continue;
+          }
+          
+          const timeDiff = today.getTime() - classDate.getTime();
+          const diffInDays = timeDiff / (24 * 60 * 60 * 1000);
+          
+          // Trigger if the class is between 0.5 and 1.5 days ago (centered on 1 day / 24 hours)
+          if (diffInDays >= 0.5 && diffInDays <= 1.5) {
+            // Move tag from Student_Active to Student_Alumni
+            await this.transitionToAlumni(sub.email);
+            
+            const emailContent = this.getEmailTemplate(3, sub.first_name, { 
+              date: sub.fields.class_date,
+              title: 'Idaho Enhanced Concealed Carry for Women'
+            });
+            results.push({
+              email: sub.email,
+              success: true,
+              triggered: true,
+              emailContent
+            });
+          }
+        }
+      }
+      return { success: true, results };
+    }
+    
+    // In live modes (ConvertKit, MailerLite, Brevo), date-based automation is governed directly at the ESP.
+    // However, we can simulate checking or trigger an action.
+    return {
+      success: true,
+      message: `Review generation engine automation is governed by the ESP (${this.provider}) based on the custom field 'class_date'.`,
+      simulatedResults: results
+    };
+  }
+
+
+  /**
    * Action: Move tag from Student_Active to Student_Alumni (Workflow C trigger).
    */
   async transitionToAlumni(email) {
@@ -303,6 +461,7 @@ ${this.instructorSignature}`
       tags: tags.map(t => {
         if (t === 'Student_Active') return this.convertkit.tagActiveId || t;
         if (t === 'Student_Alumni') return this.convertkit.tagAlumniId || t;
+        if (t === 'Lead_Magnet_SafetyGuide') return this.convertkit.tagLeadMagnetId || t;
         return t;
       })
     };
